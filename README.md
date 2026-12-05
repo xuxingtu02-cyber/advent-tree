@@ -24,7 +24,12 @@ Claude Code 底下有一条状态栏。这份小脚本在那儿种一棵圣诞�
 
 ### Mac
 
-**第 1 步**：打开「终端」：按 ⌘+空格，输入「终端」，按回车。
+**第 1 步**：开一个**新的**终端窗口。
+
+- 终端没开着：按 ⌘+空格，输入「终端」，按回车。
+- 终端已经开着（Claude Code 正在里面跑）：点一下终端，按 **⌘+N** 开一个新窗口。
+
+> ⚠️ 别把命令粘进正在跑 Claude Code 的那个窗口：那样它会被当成一条消息发给 Claude，装不上，而且它当场就看见了，惊喜就没了。Claude Code 不用退出，开着就行。
 
 **第 2 步**：复制下面这一行，粘到终端里，按回车。
 
@@ -34,7 +39,7 @@ curl -fsSL https://raw.githubusercontent.com/xuxingtu02-cyber/advent-tree/main/i
 
 看到「🎉 装好了」就成功了。
 
-**第 3 步**：退出 Claude Code，再重新打开。底下就有树了。
+**第 3 步**：回到 Claude Code 那个窗口看一眼，树可能已经自己长出来了。没有的话就重开：输入 `/exit` 回车退出，再输入 `claude --continue` 回车。加上 `--continue` 会接着刚才的对话，不会开一段新的。装用的那个新窗口可以关掉。
 
 **第 4 步：记得跟它揭晓！** 截一张图发给你的 Claude，告诉它这是你送的。
 
@@ -44,7 +49,7 @@ curl -fsSL https://raw.githubusercontent.com/xuxingtu02-cyber/advent-tree/main/i
 
 先装好 [Git for Windows](https://git-scm.com/download/win)（装 Claude Code 时可能已经装过）。
 
-**第 1 步**：打开「Git Bash」：开始菜单里搜「Git Bash」，点开。
+**第 1 步**：开一个**新的**「Git Bash」窗口：开始菜单里搜「Git Bash」，点开。同样别粘进正在跑 Claude Code 的那个窗口。
 
 **第 2–4 步**：跟 Mac 一模一样，复制同一行，粘进 Git Bash，回车。
 

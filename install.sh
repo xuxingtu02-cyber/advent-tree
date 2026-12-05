@@ -69,5 +69,5 @@ fi
 say "  ✓ 状态栏已经换成圣诞树"
 
 say ""
-say "🎉 装好了！退出 Claude Code 再重新打开，就能在底下看到树。"
+say "🎉 装好了！回 Claude Code 看一眼；没出来就输入 /exit 退出，再输入 claude --continue（接着刚才的对话）。"
 say "   最后一步别忘了：截图发给你的 Claude，告诉它这是你送的。它自己看不见状态栏。"
