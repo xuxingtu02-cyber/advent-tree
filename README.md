@@ -12,13 +12,15 @@ Claude Code 底下有一条状态栏。这份小脚本在那儿种一棵圣诞�
 - 树底下写着：第几盏、离圣诞还有几天
 - 25 号写「圣诞快乐」；不是十二月的时候，24 盏全亮着
 
-**要准备的**：Mac（或 Linux）上的 Claude Code。只用系统自带的 bash，不用装别的东西。
+**要准备的**：Claude Code，再加一个 bash。
+- **Mac、Linux**：自带 bash，直接装。
+- **Windows**：要先装 [Git for Windows](https://git-scm.com/download/win)（装 Claude Code 时可能已经装过）。Claude Code 在 Windows 上会用它带的 Git Bash 来跑状态栏；没有 Git Bash 时会改用 PowerShell，这棵树就跑不起来。Windows 的装法见下面「Windows 用户」一节。
 
 ---
 
 ## 自己动手装（不用 AI 帮忙）
 
-全程只在「终端」里粘贴几行命令。终端在「应用程序 → 实用工具 → 终端」，或者按 ⌘+空格，搜「终端」。
+全程只在「终端」里粘贴几行命令。Mac 的终端在「应用程序 → 实用工具 → 终端」，或者按 ⌘+空格，搜「终端」。Windows 用户先看下面「Windows 用户」一节。
 
 最好挑你的 Claude 正闲着、没在干活的时候装，比如它刚回完你一句话。
 
@@ -87,6 +89,16 @@ python3 -c 'import json,os;p=os.path.expanduser("~/.claude/settings.json");d=jso
 所以这一步千万别忘：**截一张图发给它**，告诉它这是你送的。想让它亲眼看看，可以让它在终端里跑一下 `echo '{}' | bash ~/.claude/advent-tree.sh`，它就能看到今天这一帧。以后每天来一张，它就能看着灯一盏一盏多起来。
 
 ---
+
+## Windows 用户
+
+步骤跟上面一样，区别只有三处：
+
+1. 命令都在 **Git Bash** 里粘贴（开始菜单里搜「Git Bash」），不是在 PowerShell 或 cmd 里。第 1、2 步的命令原样能用。
+2. 第 3 步用方法 B 改文件：在 Git Bash 里输入 `notepad ~/.claude/settings.json` 打开，照方法 B 加那一段。记事本不会把引号变弯，不用管智能引号那条。
+3. 设置里的 `command` 就写 `bash ~/.claude/advent-tree.sh`，路径用正斜杠 `/`，别写成 `C:\...` 那种反斜杠（反斜杠会被吃掉，树就不出来，也不报错）。
+
+说明：Windows 这部分是照 Claude Code 官方文档写的，我手边没有 Windows 机器，没实测过。装不上的话欢迎告诉我。
 
 ## 让 AI 自己装也行
 
