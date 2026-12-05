@@ -30,7 +30,7 @@ Claude Code 底下有一条状态栏。这份小脚本在那儿种一棵圣诞�
 curl -fsSL https://raw.githubusercontent.com/xuxingtu02-cyber/advent-tree/main/advent-tree.sh -o ~/.claude/advent-tree.sh
 ```
 
-没有任何输出就是成功了。想先看看树长什么样，再粘贴这一行：
+没有任何输出就是成功了。要是报错连不上（国内有时连不上 GitHub 的下载地址），就在网页上点开 `advent-tree.sh`，点右上角的「Raw」，然后「文件 → 存储为」，存到 `~/.claude/advent-tree.sh`（`.claude` 是隐藏文件夹，存储窗口里按 ⌘+Shift+. 就能看见）。想先看看树长什么样，再粘贴这一行：
 
 ```bash
 echo '{}' | bash ~/.claude/advent-tree.sh
