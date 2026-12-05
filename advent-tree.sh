@@ -51,9 +51,25 @@ snowflake() {                                          # $1 = 行号，打印这
   printf '%s' "$out"
 }
 
-line() {                                               # $1 = 行号，$2 = 正文（已带颜色），右边补到第 19 列再画雪
+# 底下那行字先定好：字比树宽时，整棵树往右挪，让树、树干、字对在同一条中线上
+# 宽度按终端格子算：汉字两格，其余一格（· 也是一格）
+if [[ $ADVENT_TREE_LANG == en ]]; then
+  if (( month == 12 && day < 25 )); then left=$(( 25 - day )); note="light ${lit} of 24 · ${left} days to Christmas"; nw=$(( 33 + ${#lit} + ${#left} )); ncol=$DIM
+  elif (( month == 12 && day == 25 )); then note="Merry Christmas"; nw=15; ncol=$GOLD
+  else note="all 24 lights on"; nw=16; ncol=$DIM; fi
+else
+  if (( month == 12 && day < 25 )); then left=$(( 25 - day )); note="第 ${lit} 盏 · 离圣诞还有 ${left} 天"; nw=$(( 23 + ${#lit} + ${#left} )); ncol=$DIM
+  elif (( month == 12 && day == 25 )); then note="圣诞快乐"; nw=8; ncol=$GOLD
+  else note="二十四盏都亮着"; nw=14; ncol=$DIM; fi
+fi
+OFF=$(( nw > 15 ? (nw - 15 + 1) / 2 : 0 ))          # 树往右挪几格
+NS=$(( (15 + 2 * OFF - nw) / 2 ))                     # 字从第几格开始
+SNOWAT=$(( 17 + OFF > NS + nw + 2 ? 17 + OFF : NS + nw + 2 ))
+INDENT=$(printf '%*s' "$OFF" '')
+
+line() {                                               # $1 = 行号，$2 = 正文（已带颜色），$3 = 正文占几格；右边补齐再画雪
   local row=$1 body=$2 vis=$3
-  printf '%s%*s%s\n' "$body" $(( 17 - vis )) '' "$(snowflake "$row")"
+  printf '%s%s%*s%s\n' "$INDENT" "$body" $(( SNOWAT - OFF - vis )) '' "$(snowflake "$row")"
 }
 
 # 星星
@@ -86,17 +102,8 @@ done
 # 树干
 line 9 "       ${TRUNK}▥${R}" 8
 
-# 底下一行
-if [[ $ADVENT_TREE_LANG == en ]]; then
-  if (( month == 12 && day < 25 )); then note="${DIM}light ${lit} of 24 · ${left:-$(( 25 - day ))} days to Christmas${R}"
-  elif (( month == 12 && day == 25 )); then note="${GOLD}Merry Christmas${R}"
-  else note="${DIM}all 24 lights on${R}"; fi
-else
-  if (( month == 12 && day < 25 )); then note="${DIM}第 ${lit} 盏 · 离圣诞还有 $(( 25 - day )) 天${R}"
-  elif (( month == 12 && day == 25 )); then note="${GOLD}圣诞快乐${R}"
-  else note="${DIM}二十四盏都亮着${R}"; fi
-fi
-line 10 "  $note" 20
+# 底下那行字（不跟着树挪，自己从第 NS 格开始）
+printf '%*s%s%s%s%*s%s\n' "$NS" '' "$ncol" "$note" "$R" $(( SNOWAT - NS - nw )) '' "$(snowflake 10)"
 
 # 想把原来的状态栏接在树下面，就设 ADVENT_TREE_NEXT
 if [[ -n $ADVENT_TREE_NEXT ]]; then
