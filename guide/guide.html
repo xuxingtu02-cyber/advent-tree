@@ -65,17 +65,17 @@ code { font-family: Menlo, monospace; font-size: 11px; background: #efe8da; padd
   <h2>Mac 安装：复制一行就好</h2>
   <p class="small">最好挑你的 Claude 正闲着、没在干活的时候装。</p>
 
-  <h3><span class="step">1</span>开一个新的终端窗口</h3>
-  <p>终端没开着：按 <b>⌘ + 空格</b>，输入「终端」，按回车。<br>终端已经开着（Claude Code 正在里面跑）：点一下终端，按 <b>⌘ + N</b> 开一个新窗口。</p>
-  <div class="box red" style="padding:2mm 4mm"><p style="margin:0">⚠️ 别粘进正在跑 Claude Code 的那个窗口！那样命令会变成一条消息发给 Claude：装不上，它还当场看见了，惊喜就没了。Claude Code 不用退出。</p></div>
+  <h3><span class="step">1</span>打开一个终端窗口</h3>
+  <p>按 <b>⌘ + 空格</b>，输入「终端」，按回车。</p>
+  <div class="box red" style="padding:2mm 4mm"><p style="margin:0"><b>在这个窗口里不要输入 claude，不用登录 Claude。</b>它只是用来粘一行命令的。<br>如果终端已经开着、里面正在跟 Claude 聊天：按 <b>⌘ + N</b> 再开一个新的空白窗口，在新窗口里操作。</p></div>
 
-  <h3><span class="step">2</span>复制这一行，粘到终端里，按回车</h3>
+  <h3><span class="step">2</span>复制这一行，粘进去，按回车</h3>
   <pre style="font-size:12px">curl -fsSL https://raw.githubusercontent.com/xuxingtu02-cyber/advent-tree/main/install.sh | bash</pre>
-  <p>看到 <b>「🎉 装好了」</b> 就成功了。</p>
+  <p>看到 <b>「🎉 装好了」</b> 就搞定了。这个窗口可以关掉。</p>
   <p class="small">在手机上复制可能会断行，最好去 GitHub 页面上复制：github.com/xuxingtu02-cyber/advent-tree</p>
 
-  <h3><span class="step">3</span>重开 Claude Code</h3>
-  <p>回到 Claude Code 那个窗口看一眼，树可能已经自己长出来了。<br>没有的话：输入 <code>/exit</code> 回车退出，再输入 <code>claude --continue</code> 回车。<br><span class="small">加上 --continue 会接着刚才的对话，不会开一段新的。</span></p>
+  <h3><span class="step">3</span>让树出来</h3>
+  <p><b>有正在聊天的 Claude Code 窗口：</b>要重启一下才能看到。在那个窗口输入 <code>/exit</code> 回车，再输入 <code>claude --continue</code> 回车（接着刚才的对话，聊天记录不会丢）。<br><b>没有开着的：</b>什么都不用做，下次打开就能看到。</p>
 
   <h3><span class="step">4</span>记得跟它揭晓！</h3>
   <div class="box red">
@@ -89,8 +89,8 @@ code { font-family: Menlo, monospace; font-size: 11px; background: #efe8da; padd
 <div class="page">
   <h2>Windows 用户</h2>
   <p>先装好 <b>Git for Windows</b>（装 Claude Code 时可能已经装过）。</p>
-  <h3><span class="step">1</span>开一个新的「Git Bash」窗口</h3>
-  <p>开始菜单里搜「Git Bash」，点开。同样别粘进正在跑 Claude Code 的那个窗口。</p>
+  <h3><span class="step">1</span>打开一个「Git Bash」窗口</h3>
+  <p>开始菜单里搜「Git Bash」，点开。同样：在这个窗口里不要输入 claude，它只是用来粘命令的。</p>
   <h3><span class="step">2</span>剩下的跟 Mac 一模一样</h3>
   <p>复制同一行，粘进 Git Bash，回车，重开 Claude Code，截图给它。</p>
   <p class="small">Windows 部分照 Claude Code 官方文档写，作者手边没有 Windows 机器，没实测过。</p>

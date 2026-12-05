@@ -24,22 +24,23 @@ Claude Code 底下有一条状态栏。这份小脚本在那儿种一棵圣诞�
 
 ### Mac
 
-**第 1 步**：开一个**新的**终端窗口。
+**第 1 步**：打开一个终端窗口。**在这个窗口里不要输入 `claude`，不用登录 Claude。** 它只是用来粘一行命令的。
 
-- 终端没开着：按 ⌘+空格，输入「终端」，按回车。
-- 终端已经开着（Claude Code 正在里面跑）：点一下终端，按 **⌘+N** 开一个新窗口。
+- 按 ⌘+空格，输入「终端」，按回车。
+- 如果终端已经开着、里面正在跟 Claude 聊天：按 ⌘+N，再开一个新的空白窗口，在新窗口里操作。
 
-> ⚠️ 别把命令粘进正在跑 Claude Code 的那个窗口：那样它会被当成一条消息发给 Claude，装不上，而且它当场就看见了，惊喜就没了。Claude Code 不用退出，开着就行。
-
-**第 2 步**：复制下面这一行，粘到终端里，按回车。
+**第 2 步**：复制下面这一行，粘到这个窗口里，按回车。
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/xuxingtu02-cyber/advent-tree/main/install.sh | bash
 ```
 
-看到「🎉 装好了」就成功了。
+看到「🎉 装好了」就搞定了。这个窗口可以关掉。
 
-**第 3 步**：回到 Claude Code 那个窗口看一眼，树可能已经自己长出来了。没有的话就重开：输入 `/exit` 回车退出，再输入 `claude --continue` 回车。加上 `--continue` 会接着刚才的对话，不会开一段新的。装用的那个新窗口可以关掉。
+**第 3 步**：让树出来。
+
+- 如果你有正在聊天的 Claude Code 窗口：要重启一下才能看到树。在那个窗口里输入 `/exit` 回车，再输入 `claude --continue` 回车。（加 `--continue` 是接着刚才的对话，聊天记录不会丢。）
+- 如果没有开着的 Claude Code：什么都不用做，下次打开就能看到。
 
 **第 4 步：记得跟它揭晓！** 截一张图发给你的 Claude，告诉它这是你送的。
 
@@ -49,7 +50,7 @@ curl -fsSL https://raw.githubusercontent.com/xuxingtu02-cyber/advent-tree/main/i
 
 先装好 [Git for Windows](https://git-scm.com/download/win)（装 Claude Code 时可能已经装过）。
 
-**第 1 步**：开一个**新的**「Git Bash」窗口：开始菜单里搜「Git Bash」，点开。同样别粘进正在跑 Claude Code 的那个窗口。
+**第 1 步**：打开一个「Git Bash」窗口（开始菜单里搜「Git Bash」）。同样：在这个窗口里不要输入 `claude`，它只是用来粘命令的。
 
 **第 2–4 步**：跟 Mac 一模一样，复制同一行，粘进 Git Bash，回车。
 
