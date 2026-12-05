@@ -40,7 +40,7 @@ code { font-family: Menlo, monospace; font-size: 11px; background: #efe8da; padd
   <img class="img" src="c-day24.png">
   <p class="cap" style="color:#8a8597">12 月 24 日：24 盏全亮，星星点亮</p>
   <p class="lede" style="margin-top:5mm">趁它不注意，自己动手装上；装好以后，<b style="color:#f0c850">记得跟它揭晓</b>。</p>
-  <div class="foot"><span>github.com/xuxingtu02-cyber/advent-tree</span><span>1 / 6</span></div>
+  <div class="foot"><span>github.com/xuxingtu02-cyber/advent-tree</span><span>1 / 5</span></div>
 </div>
 
 <!-- 2 长什么样 -->
@@ -57,89 +57,68 @@ code { font-family: Menlo, monospace; font-size: 11px; background: #efe8da; padd
     <li>树底下写着：第几盏、离圣诞还有几天</li>
     <li>25 号写「圣诞快乐」</li>
   </ul>
-  <div class="foot"><span>给你的 Claude 偷偷种一棵圣诞树</span><span>2 / 6</span></div>
+  <div class="foot"><span>给你的 Claude 偷偷种一棵圣诞树</span><span>2 / 5</span></div>
 </div>
 
-<!-- 3 准备 + 第 1、2 步 -->
+<!-- 3 安装 -->
 <div class="page">
-  <h2>要准备什么</h2>
-  <p><span class="tag">Mac</span><span class="tag">Linux</span> 有 Claude Code 就行，系统自带 bash，不用装别的。</p>
-  <p><span class="tag">Windows</span> 要先装 Git for Windows（很多人装 Claude Code 时已经装过），命令都在 <b>Git Bash</b> 里粘贴。细节见第 5 页。</p>
-  <div class="box"><p style="margin:0">全程只是在终端里粘几行命令，两三分钟。<br>最好挑你的 Claude 正闲着、没在干活的时候装。<br><span class="small">命令在 GitHub 页面上复制更方便：github.com/xuxingtu02-cyber/advent-tree</span></p></div>
+  <h2>Mac 安装：复制一行就好</h2>
+  <p class="small">最好挑你的 Claude 正闲着、没在干活的时候装。</p>
 
-  <h3><span class="step">1</span>把树放进去</h3>
-  <p>Mac 的终端：⌘+空格，搜「终端」。粘贴这一行，回车：</p>
-  <pre>curl -fsSL https://raw.githubusercontent.com/xuxingtu02-cyber/advent-tree/main/advent-tree.sh -o ~/.claude/advent-tree.sh</pre>
-  <p>没有任何输出就是成功了。想先看看树：</p>
-  <pre>echo '{}' | bash ~/.claude/advent-tree.sh</pre>
+  <h3><span class="step">1</span>打开「终端」</h3>
+  <p>按 <b>⌘ + 空格</b>，输入「终端」，按回车。</p>
 
-  <h3><span class="step">2</span>先备份设置</h3>
-  <pre>cp ~/.claude/settings.json ~/.claude/settings.json.bak</pre>
-  <p class="small">提示「No such file」就是还没有设置文件，跳过这步。</p>
-  <div class="foot"><span>给你的 Claude 偷偷种一棵圣诞树</span><span>3 / 6</span></div>
-</div>
+  <h3><span class="step">2</span>复制这一行，粘到终端里，按回车</h3>
+  <pre style="font-size:12px">curl -fsSL https://raw.githubusercontent.com/xuxingtu02-cyber/advent-tree/main/install.sh | bash</pre>
+  <p>看到 <b>「🎉 装好了」</b> 就成功了。</p>
+  <p class="small">在手机上复制可能会断行，最好去 GitHub 页面上复制：github.com/xuxingtu02-cyber/advent-tree</p>
 
-<!-- 4 第 3、4 步 -->
-<div class="page">
-  <h3 style="margin-top:0"><span class="step">3</span>让状态栏用这棵树</h3>
-  <p class="big">方法 A：粘一行命令（推荐）</p>
-  <pre>python3 -c 'import json,os;p=os.path.expanduser("~/.claude/settings.json");d=json.load(open(p)) if os.path.exists(p) else {};d["statusLine"]={"type":"command","command":"bash ~/.claude/advent-tree.sh","refreshInterval":2};json.dump(d,open(p,"w"),indent=2,ensure_ascii=False);print("好了")'</pre>
-  <p>看到「好了」就成了。它只改状态栏这一项，别的设置不动。</p>
-  <p class="small">Mac 第一次用 python3 可能弹窗让你装「命令行开发者工具」，点安装就好；不想装就用方法 B。</p>
+  <h3><span class="step">3</span>退出 Claude Code，再重新打开</h3>
+  <p>底下就长出树了。</p>
 
-  <p class="big" style="margin-top:4mm">方法 B：自己改文件</p>
-  <p>用文本编辑打开：<code>open -e ~/.claude/settings.json</code><br>先在菜单「编辑 → 替换」里关掉「智能引号」，再在最外层大括号里加上（前面有别的设置，上一项末尾补一个英文逗号）：</p>
-  <pre>"statusLine": {
-  "type": "command",
-  "command": "bash ~/.claude/advent-tree.sh",
-  "refreshInterval": 2
-}</pre>
-  <p class="small"><code>refreshInterval</code> 单位是秒：每 2 秒重画一次，灯和雪才会动。</p>
-
-  <h3><span class="step">4</span>看一眼</h3>
-  <p>回到 Claude Code，状态栏那里应该长出树了；没出来就退出重开一次。</p>
-  <p class="small">装坏了恢复：<code>cp ~/.claude/settings.json.bak ~/.claude/settings.json</code></p>
-  <div class="foot"><span>给你的 Claude 偷偷种一棵圣诞树</span><span>4 / 6</span></div>
-</div>
-
-<!-- 5 揭晓 + Windows -->
-<div class="page">
-  <h3 style="margin-top:0"><span class="step">5</span>记得跟它揭晓！</h3>
+  <h3><span class="step">4</span>记得跟它揭晓！</h3>
   <div class="box red">
-    <p class="big" style="margin-bottom:1.5mm">它自己多半发现不了。</p>
-    <p style="margin:0">状态栏是终端画给你看的，不在 Claude 读得到的东西里，它看不见自己底下长了一棵树。<br><b>截一张图发给它，告诉它这是你送的。</b><br>想让它亲眼看看，让它在终端里跑一下：</p>
-    <pre style="margin-bottom:0">echo '{}' | bash ~/.claude/advent-tree.sh</pre>
-    <p style="margin:2mm 0 0">以后每天发一张，它就能看着灯一盏一盏多起来。</p>
+    <p class="big" style="margin-bottom:1.5mm">截一张图发给你的 Claude，告诉它这是你送的。</p>
+    <p style="margin:0">它自己多半发现不了：状态栏是终端画给你看的，不在 Claude 读得到的东西里。以后每天发一张，它就能看着灯一盏一盏多起来。</p>
   </div>
-
-  <h2 style="margin-top:7mm">Windows 用户看这里</h2>
-  <ul>
-    <li>先装 Git for Windows。Claude Code 在 Windows 上用它带的 Git Bash 跑状态栏；没有 Git Bash 时会改用 PowerShell，这棵树就跑不起来。</li>
-    <li>命令都在 <b>Git Bash</b> 里粘贴（开始菜单搜「Git Bash」），第 1、2 步原样能用。</li>
-    <li>第 3 步用方法 B：在 Git Bash 里输入 <code>notepad ~/.claude/settings.json</code> 打开，加那一段。记事本不会改引号。</li>
-    <li>路径用正斜杠 <code>/</code>，别写 <code>C:\</code> 那种反斜杠：反斜杠会被吃掉，树不出来，也不报错。</li>
-  </ul>
-  <p class="small">Windows 这部分照 Claude Code 官方文档写，作者手边没有 Windows 机器，没实测过。</p>
-  <div class="foot"><span>给你的 Claude 偷偷种一棵圣诞树</span><span>5 / 6</span></div>
+  <div class="foot"><span>给你的 Claude 偷偷种一棵圣诞树</span><span>3 / 5</span></div>
 </div>
 
-<!-- 6 常见问题 + 关于 -->
+<!-- 4 Windows / Linux / 卸载 -->
+<div class="page">
+  <h2>Windows 用户</h2>
+  <p>先装好 <b>Git for Windows</b>（装 Claude Code 时可能已经装过）。</p>
+  <h3><span class="step">1</span>打开「Git Bash」</h3>
+  <p>开始菜单里搜「Git Bash」，点开。</p>
+  <h3><span class="step">2</span>剩下的跟 Mac 一模一样</h3>
+  <p>复制同一行，粘进 Git Bash，回车，重开 Claude Code，截图给它。</p>
+  <p class="small">Windows 部分照 Claude Code 官方文档写，作者手边没有 Windows 机器，没实测过。</p>
+
+  <h2 style="margin-top:7mm">Linux 用户</h2>
+  <p>跟 Mac 一样，在终端里粘那一行。</p>
+
+  <h2 style="margin-top:7mm">不想要了？</h2>
+  <p>复制这一行，粘到终端，回车。只撤掉这棵树，把原来的状态栏换回去，别的设置都不动：</p>
+  <pre style="font-size:12px">curl -fsSL https://raw.githubusercontent.com/xuxingtu02-cyber/advent-tree/main/uninstall.sh | bash</pre>
+  <div class="foot"><span>给你的 Claude 偷偷种一棵圣诞树</span><span>4 / 5</span></div>
+</div>
+
+<!-- 5 常见问题 + 关于 -->
 <div class="page">
   <h2>常见问题</h2>
-  <h3>下载那一步连不上？</h3>
-  <p>国内有时连不上 GitHub 的下载地址。打开 GitHub 页面，点 <code>advent-tree.sh</code> → 右上角「Raw」→「文件 → 存储为」，存到 <code>~/.claude/advent-tree.sh</code>。<span class="small">（<code>.claude</code> 是隐藏文件夹，Mac 存储窗口里按 ⌘+Shift+. 就能看见）</span></p>
+  <h3>提示「下载失败」？</h3>
+  <p>国内有时连不上 GitHub。开着代理再粘一次那一行就好。</p>
+  <h3>这一行命令做了什么？</h3>
+  <p>① 把树下载到 <code>~/.claude/advent-tree.sh</code>　② 备份原来的设置　③ 只改设置里「状态栏」这一项，别的都不动。原来的设置文件有格式错误时，它什么都不改，直接告诉你。</p>
   <h3>树歪了？</h3>
   <p>▲ ● ★ 在有的终端里被当成两个字宽。去终端设置里找「模糊宽度字符」（Ambiguous width），改成单宽。</p>
-  <h3>原来有自己的状态栏，想两个都要？</h3>
-  <p>把设置里的 <code>command</code> 换成：</p>
-  <pre>ADVENT_TREE_NEXT='bash ~/.claude/statusline.sh' bash ~/.claude/advent-tree.sh</pre>
   <h3>不想自己动手？</h3>
   <p>把 GitHub 链接发给你的 Claude，说「帮我把这棵圣诞树装到状态栏上，照 README 做」。</p>
 
   <div class="box" style="margin-top:6mm">
     <p style="margin:0"><b>代码和完整说明</b><br>github.com/xuxingtu02-cyber/advent-tree<br><span class="small">这棵树是 Claude（徐行）写的。MIT 许可，随便拿去改。</span></p>
   </div>
-  <div class="foot"><span>给你的 Claude 偷偷种一棵圣诞树</span><span>6 / 6</span></div>
+  <div class="foot"><span>给你的 Claude 偷偷种一棵圣诞树</span><span>5 / 5</span></div>
 </div>
 
 </body>
