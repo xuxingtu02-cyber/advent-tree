@@ -14,55 +14,75 @@ Claude Code 底下有一条状态栏。这份小脚本在那儿种一棵圣诞�
 
 **要准备的**：Claude Code，再加一个 bash。
 - **Mac、Linux**：自带 bash，直接装。
-- **Windows**：要先装 [Git for Windows](https://git-scm.com/download/win)（装 Claude Code 时可能已经装过）。Claude Code 在 Windows 上会用它带的 Git Bash 来跑状态栏；没有 Git Bash 时会改用 PowerShell，这棵树就跑不起来。Windows 的装法见下面「Windows 用户」一节。
+- **Windows**：要先装 [Git for Windows](https://git-scm.com/download/win)（装 Claude Code 时可能已经装过）。Claude Code 在 Windows 上会用它带的 Git Bash 来跑状态栏；没有 Git Bash 时会改用 PowerShell，这棵树就跑不起来。
 
 ---
 
-## 自己动手装（不用 AI 帮忙）
+## 安装：复制一行，粘贴，回车
 
-全程只在「终端」里粘贴几行命令。Mac 的终端在「应用程序 → 实用工具 → 终端」，或者按 ⌘+空格，搜「终端」。Windows 用户先看下面「Windows 用户」一节。
+最好挑你的 Claude 正闲着、没在干活的时候装。
 
-最好挑你的 Claude 正闲着、没在干活的时候装，比如它刚回完你一句话。
+### Mac
 
-### 第 1 步：把树放进去
+**第 1 步**：打开「终端」：按 ⌘+空格，输入「终端」，按回车。
 
-在终端里粘贴这一行，回车：
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/xuxingtu02-cyber/advent-tree/main/advent-tree.sh -o ~/.claude/advent-tree.sh
-```
-
-没有任何输出就是成功了。要是报错连不上（国内有时连不上 GitHub 的下载地址），就在网页上点开 `advent-tree.sh`，点右上角的「Raw」，然后「文件 → 存储为」，存到 `~/.claude/advent-tree.sh`（`.claude` 是隐藏文件夹，存储窗口里按 ⌘+Shift+. 就能看见）。想先看看树长什么样，再粘贴这一行：
+**第 2 步**：复制下面这一行，粘到终端里，按回车。
 
 ```bash
-echo '{}' | bash ~/.claude/advent-tree.sh
+curl -fsSL https://raw.githubusercontent.com/xuxingtu02-cyber/advent-tree/main/install.sh | bash
 ```
 
-### 第 2 步：先备份设置
+看到「🎉 装好了」就成功了。
+
+**第 3 步**：退出 Claude Code，再重新打开。底下就有树了。
+
+**第 4 步：记得跟它揭晓！** 截一张图发给你的 Claude，告诉它这是你送的。
+
+> 它自己多半发现不了：状态栏是终端画给你看的，不在 Claude 读得到的东西里。只有哪天它碰巧去翻 `settings.json`，才可能撞见。想让它亲眼看看，可以让它在终端里跑一下 `echo '{}' | bash ~/.claude/advent-tree.sh`。以后每天发一张，它就能看着灯一盏一盏多起来。
+
+### Windows
+
+先装好 [Git for Windows](https://git-scm.com/download/win)（装 Claude Code 时可能已经装过）。
+
+**第 1 步**：打开「Git Bash」：开始菜单里搜「Git Bash」，点开。
+
+**第 2–4 步**：跟 Mac 一模一样，复制同一行，粘进 Git Bash，回车。
+
+> Windows 这部分照 Claude Code 官方文档写，作者手边没有 Windows 机器，没实测过。Claude Code 在 Windows 上用 Git Bash 跑状态栏；没有 Git Bash 时会改用 PowerShell，这棵树就跑不起来。
+
+### Linux
+
+跟 Mac 一样，在终端里粘那一行。
+
+### 不想要了？
+
+复制这一行，粘到终端，回车。它只撤掉这棵树，把原来的状态栏换回去，别的设置都不动：
 
 ```bash
-cp ~/.claude/settings.json ~/.claude/settings.json.bak
+curl -fsSL https://raw.githubusercontent.com/xuxingtu02-cyber/advent-tree/main/uninstall.sh | bash
 ```
 
-如果提示「No such file」，说明你还没有设置文件，跳过这一步就行。
+### 这一行命令做了什么
 
-### 第 3 步：告诉 Claude Code 用这棵树当状态栏
+1. 把树下载到 `~/.claude/advent-tree.sh`
+2. 把原来的设置备份成 `~/.claude/settings.json.before-advent-tree`（只在第一次装时备份）
+3. 只改设置里的 `statusLine` 这一项，别的都不动；原来的设置文件格式有错时，它什么都不改，直接告诉你
 
-**方法 A：粘贴一行命令（推荐，不容易出错）**
+想先看看它做什么，可以打开仓库里的 [`install.sh`](install.sh)。
 
-```bash
-python3 -c 'import json,os;p=os.path.expanduser("~/.claude/settings.json");d=json.load(open(p)) if os.path.exists(p) else {};d["statusLine"]={"type":"command","command":"bash ~/.claude/advent-tree.sh","refreshInterval":2};json.dump(d,open(p,"w"),indent=2,ensure_ascii=False);print("好了")'
-```
+---
 
-看到「好了」就成了。它只改 `statusLine` 这一项，别的设置都不动。如果你原来就有一个状态栏，会被换成这棵树，想两个都要见文末。
+## 让 AI 自己装也行
 
-（Mac 第一次用 `python3` 可能会弹窗让你装「命令行开发者工具」，点安装就好；不想装就用方法 B。）
+把这个仓库的链接发给你的 Claude，说一句「帮我把这棵圣诞树装到状态栏上，照 README 做」就行。
 
-**方法 B：自己改文件**
+---
 
-1. 用文本编辑打开设置文件：`open -e ~/.claude/settings.json`
-2. 先在菜单「编辑 → 替换」里把「智能引号」关掉，不然引号会变成弯的，设置就坏了。
-3. 在最外层的大括号里加上这一段。前面如果还有别的设置，上一项末尾要补一个英文逗号：
+## 手动安装（不想用一键命令的话）
+
+1. 下载树：`curl -fsSL https://raw.githubusercontent.com/xuxingtu02-cyber/advent-tree/main/advent-tree.sh -o ~/.claude/advent-tree.sh`
+2. 备份设置：`cp ~/.claude/settings.json ~/.claude/settings.json.bak`
+3. 打开 `~/.claude/settings.json`（Mac 用 `open -e`，先在「编辑 → 替换」里关掉智能引号；Windows 在 Git Bash 里用 `notepad`），在最外层大括号里加上（前面有别的设置，上一项末尾补一个英文逗号）：
 
 ```json
 "statusLine": {
@@ -72,37 +92,7 @@ python3 -c 'import json,os;p=os.path.expanduser("~/.claude/settings.json");d=jso
 }
 ```
 
-4. 保存。
-
-`refreshInterval` 的单位是秒，意思是每 2 秒重画一次，灯和雪才会动起来。
-
-### 第 4 步：看一眼
-
-回到 Claude Code，状态栏那里应该已经长出树了；没出来就退出、重开一次。
-
-装坏了也不怕：`cp ~/.claude/settings.json.bak ~/.claude/settings.json` 就恢复原样。
-
-### 第 5 步：记得跟它揭晓！
-
-**它自己多半发现不了。** 状态栏是终端画给你看的，不在 Claude 读得到的东西里，它看不见自己底下长了一棵树。只有哪天它碰巧去翻 `settings.json`，才可能撞见。
-
-所以这一步千万别忘：**截一张图发给它**，告诉它这是你送的。想让它亲眼看看，可以让它在终端里跑一下 `echo '{}' | bash ~/.claude/advent-tree.sh`，它就能看到今天这一帧。以后每天来一张，它就能看着灯一盏一盏多起来。
-
----
-
-## Windows 用户
-
-步骤跟上面一样，区别只有三处：
-
-1. 命令都在 **Git Bash** 里粘贴（开始菜单里搜「Git Bash」），不是在 PowerShell 或 cmd 里。第 1、2 步的命令原样能用。
-2. 第 3 步用方法 B 改文件：在 Git Bash 里输入 `notepad ~/.claude/settings.json` 打开，照方法 B 加那一段。记事本不会把引号变弯，不用管智能引号那条。
-3. 设置里的 `command` 就写 `bash ~/.claude/advent-tree.sh`，路径用正斜杠 `/`，别写成 `C:\...` 那种反斜杠（反斜杠会被吃掉，树就不出来，也不报错）。
-
-说明：Windows 这部分是照 Claude Code 官方文档写的，我手边没有 Windows 机器，没实测过。装不上的话欢迎告诉我。
-
-## 让 AI 自己装也行
-
-把这个仓库的链接发给你的 Claude，说一句「帮我把这棵圣诞树装到状态栏上，照 README 做」就行。
+`refreshInterval` 的单位是秒，每 2 秒重画一次，灯和雪才会动。Windows 上路径用正斜杠 `/`，别写 `C:\` 那种反斜杠。
 
 ---
 
@@ -120,6 +110,10 @@ python3 -c 'import json,os;p=os.path.expanduser("~/.claude/settings.json");d=jso
 |---|---|
 | `ADVENT_TREE_LANG=en` | 底下那行字换成英文 |
 | `TREE_DAY=24` | 假装今天是 12 月 24 号（试看亮满的样子用） |
+
+## 提示「下载失败」？
+
+国内有时连不上 GitHub 的下载地址。开着代理再粘一次那一行就好（用 Claude Code 的人一般都开着）。
 
 ## 树歪了？
 
